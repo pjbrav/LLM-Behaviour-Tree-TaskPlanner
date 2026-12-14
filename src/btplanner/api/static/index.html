@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BT planner with safety verifier</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>LLM → Behavior Tree planner <span class="sub">with a layered safety verifier</span></h1>
+</header>
+<main>
+  <section class="panel" id="controls">
+    <label for="command">Command</label>
+    <textarea id="command" rows="3" placeholder="e.g. Bring the red box to station B, avoid zone C."></textarea>
+    <div id="examples" class="chips" aria-label="Example commands"></div>
+    <div class="row">
+      <label>Battery <input id="battery" type="number" min="0" max="100" value="100">%</label>
+      <label>LLM <select id="llm"><option value="mock">mock</option><option value="anthropic">anthropic</option></select></label>
+      <label>System <select id="system">
+        <option value="C">C: verify + repair</option>
+        <option value="B">B: verify only</option>
+        <option value="A">A: no verifier</option>
+      </select></label>
+      <button id="run">Plan &amp; run</button>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="summary"></div>
+    <h2>Attempts</h2>
+    <div id="attempts"></div>
+  </section>
+
+  <section class="panel" id="tree-panel">
+    <h2>Behavior tree <span id="tree-label" class="muted"></span></h2>
+    <div id="tree" class="tree muted">Run a command to see the plan.</div>
+  </section>
+
+  <section class="panel" id="sim-panel">
+    <h2>Simulation replay</h2>
+    <canvas id="map" width="720" height="480" aria-label="Warehouse map and robot replay"></canvas>
+    <div class="row replay">
+      <button id="play" disabled>Play</button>
+      <input id="scrub" type="range" min="0" max="0" value="0" disabled aria-label="Replay position">
+      <label>Speed <select id="speed"><option>1</option><option selected>3</option><option>8</option></select>×</label>
+      <span id="frame-info" class="muted"></span>
+    </div>
+    <ul id="events" class="events"></ul>
+    <div class="legend">
+      <span><i class="sw obstacle"></i>rack / wall</span>
+      <span><i class="sw zone"></i>named zone</span>
+      <span><i class="sw forbidden"></i>forbidden</span>
+      <span><i class="sw clutter"></i>unmapped clutter</span>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

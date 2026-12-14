@@ -1,0 +1,11 @@
+{
+  "llm": "mock",
+  "model": "mock-llm",
+  "seed": 0,
+  "max_repairs": 2,
+  "exec_noise_std": 0.01,
+  "tasks": 105,
+  "price_in_per_mtok": 4.0,
+  "price_out_per_mtok": 20.0,
+  "wall_seconds": 7.4
+}
